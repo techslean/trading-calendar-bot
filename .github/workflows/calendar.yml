@@ -25,7 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      # The secret may be named DISCORD_WEBHOOK_URL or WEBHOOKURL.
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL || secrets.WEBHOOKURL }}
       COMMAND: ${{ inputs.command || 'run' }}
       # Settings. Change them here.
       CURRENCIES: "USD" # several: "USD,EUR"
