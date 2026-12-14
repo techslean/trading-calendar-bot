@@ -4,9 +4,9 @@ Posts the economic calendar into one Discord channel through a webhook. It runs 
 
 What it posts:
 
-- **Week ahead**, with the first post of each week (Monday morning).
-- **Today's events**, every weekday at 07:00.
-- **A reminder** 15 to 30 minutes before each high-impact release.
+- **Week ahead**, with the first post of each week (Monday).
+- **Today's events**, every weekday at 04:00 New York time. "Today" is the New York calendar day, so one list covers the whole New York session.
+- **A reminder** 10 to 30 minutes before each high-impact release.
 
 Times in the posts are Discord timestamps, so each reader sees them in their own timezone. The data is Forex Factory's public weekly calendar export. It has forecast and previous values but no actual results, so the bot does not post the released number.
 
@@ -23,20 +23,20 @@ A public repository gets unlimited free run time. A private one uses about 1,500
 
 Change these in `.github/workflows/calendar.yml`, under `env`.
 
-| Setting | Default | Meaning |
+| Setting | Set to | Meaning |
 |---|---|---|
 | `CURRENCIES` | `USD` | Which currencies to show, for example `USD,EUR` |
 | `DIGEST_IMPACTS` | `High,Medium` | What the daily and weekly lists include |
 | `ALERT_IMPACTS` | `High` | What gets a reminder before release |
 | `ALERT_MINUTES` | `30` | How long before a release the reminder may go out; `0` turns reminders off |
-| `TIMEZONE` | `Europe/Berlin` | Decides what counts as "today" |
-| `DIGEST_TIME` | `07:00` | Earliest time for the daily list, in `TIMEZONE` |
+| `TIMEZONE` | `America/New_York` | Decides what counts as "today" |
+| `DIGEST_TIME` | `04:00` | Earliest time for the daily list, in `TIMEZONE` |
 
-The schedule line (`cron`) is in UTC and covers 06:00 to 22:59 Berlin time in winter. If you change `TIMEZONE` or `DIGEST_TIME` to something outside that window, widen the hours there too.
+The schedule line (`cron`) is in UTC and covers 00:00 to 16:59 New York time in winter (01:00 to 17:59 in summer). If you change `TIMEZONE` or `DIGEST_TIME` to something outside that window, widen the hours there too.
 
 ## Good to know
 
-- GitHub starts scheduled jobs a few minutes late at busy times, so the daily list arrives shortly after 07:00 and reminders land somewhere between 30 and 10 minutes before a release.
+- GitHub starts scheduled jobs a few minutes late at busy times, so the daily list arrives shortly after 04:00 New York time and reminders land somewhere between 30 and 10 minutes before a release.
 - `state.json` and `calendar_cache.json` are written by the job itself. They stop double posts and keep reminders working if the feed is briefly unavailable.
 - GitHub pauses schedules in public repositories after 60 days without activity. The job's own commits should prevent that; if it ever happens, re-enable the workflow in the Actions tab.
 - To stop the bot, disable the workflow in the Actions tab or delete the webhook in Discord.
@@ -44,7 +44,7 @@ The schedule line (`cron`) is in UTC and covers 06:00 to 22:59 Berlin time in wi
 ## Try it on your own computer
 
 ```bash
-python3 calendar_bot.py preview
+TIMEZONE=America/New_York python3 calendar_bot.py preview
 ```
 
 This prints the week ahead and today's list without posting anything. Add `--now 2026-12-15T14:03` to see what would be posted at another time.
