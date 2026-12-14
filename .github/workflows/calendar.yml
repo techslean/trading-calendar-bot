@@ -1,0 +1,64 @@
+name: Economic calendar
+
+on:
+  schedule:
+    # Every 15 minutes, Monday to Friday, 05:00 to 21:59 UTC.
+    # That is 06:00 to 22:59 in Berlin in winter and 07:00 to 23:59 in summer.
+    - cron: "3,18,33,48 5-21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "run = post whatever is due, digest = today's list now, week = week ahead now"
+        type: choice
+        default: run
+        options: [run, digest, week]
+
+permissions:
+  contents: write # the job saves state.json so nothing is posted twice
+
+concurrency:
+  group: economic-calendar
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      COMMAND: ${{ inputs.command || 'run' }}
+      # Settings. Change them here.
+      CURRENCIES: "USD" # several: "USD,EUR"
+      DIGEST_IMPACTS: "High,Medium" # what the daily and weekly lists show
+      ALERT_IMPACTS: "High" # what gets a reminder before release
+      ALERT_MINUTES: "30" # how long before a release; "0" turns reminders off
+      TIMEZONE: "Europe/Berlin" # decides what counts as "today"
+      DIGEST_TIME: "07:00" # earliest time for the daily list, in TIMEZONE
+    steps:
+      - uses: actions/checkout@v7
+
+      # If state could not be saved, every run would post the same list again.
+      # So stop here, before posting, when the job has no write access.
+      - name: Check that state can be saved
+        run: git push --dry-run --quiet
+
+      # Until the secret exists, scheduled runs skip with a warning instead of
+      # failing every 15 minutes. A manual run still fails with a clear message.
+      - name: Post what is due
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            echo "::warning::DISCORD_WEBHOOK_URL is not set yet, so nothing was posted. See the README, Setup step 3."
+            exit 0
+          fi
+          python3 calendar_bot.py "$COMMAND"
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json calendar_cache.json 2>/dev/null || git add state.json
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Update calendar state"
+            git push --quiet || (git pull --quiet --rebase && git push --quiet)
+          fi
