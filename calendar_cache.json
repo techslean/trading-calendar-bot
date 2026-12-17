@@ -803,14 +803,6 @@
   {
    "country": "CAD",
    "date": "2026-12-17T08:30:00-05:00",
-   "forecast": "-0.1%",
-   "impact": "Low",
-   "previous": "-0.2%",
-   "title": "NHPI m/m"
-  },
-  {
-   "country": "CAD",
-   "date": "2026-12-17T08:30:00-05:00",
    "forecast": "-2.3%",
    "impact": "Low",
    "previous": "-1.0%",
@@ -1057,5 +1049,5 @@
    "title": "CB Leading Index m/m"
   }
  ],
- "fetched_at": "2026-12-17T11:34:49+00:00"
+ "fetched_at": "2026-12-17T21:28:02+00:00"
 }
