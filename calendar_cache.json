@@ -290,19 +290,11 @@
   },
   {
    "country": "JPY",
-   "date": "2026-12-23T20:05:00-05:00",
+   "date": "2026-12-23T22:44:00-05:00",
    "forecast": "",
    "impact": "High",
    "previous": "",
    "title": "BOJ Gov Ueda Speaks"
-  },
-  {
-   "country": "CNY",
-   "date": "2026-12-24T02:02:00-05:00",
-   "forecast": "",
-   "impact": "Low",
-   "previous": "-2.4%",
-   "title": "Foreign Direct Investment ytd/y"
   },
   {
    "country": "EUR",
@@ -369,6 +361,14 @@
    "title": "French Bank Holiday"
   },
   {
+   "country": "CNY",
+   "date": "2026-12-25T02:02:00-05:00",
+   "forecast": "",
+   "impact": "Low",
+   "previous": "-2.4%",
+   "title": "Foreign Direct Investment ytd/y"
+  },
+  {
    "country": "EUR",
    "date": "2026-12-25T02:02:00-05:00",
    "forecast": "",
@@ -409,5 +409,5 @@
    "title": "Bank Holiday"
   }
  ],
- "fetched_at": "2026-12-23T19:07:28+00:00"
+ "fetched_at": "2026-12-24T12:18:07+00:00"
 }
