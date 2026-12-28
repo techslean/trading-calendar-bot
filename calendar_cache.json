@@ -107,7 +107,7 @@
   {
    "country": "GBP",
    "date": "2026-12-30T02:00:00-05:00",
-   "forecast": "",
+   "forecast": "-0.1%",
    "impact": "Low",
    "previous": "-0.2%",
    "title": "Nationwide HPI m/m"
@@ -147,7 +147,7 @@
   {
    "country": "USD",
    "date": "2026-12-30T09:45:00-05:00",
-   "forecast": "56.1",
+   "forecast": "56.2",
    "impact": "Low",
    "previous": "57.4",
    "title": "Chicago PMI"
@@ -179,7 +179,7 @@
   {
    "country": "CNY",
    "date": "2026-12-30T20:30:00-05:00",
-   "forecast": "49.3",
+   "forecast": "49.4",
    "impact": "Low",
    "previous": "49.4",
    "title": "Manufacturing PMI"
@@ -203,7 +203,7 @@
   {
    "country": "USD",
    "date": "2026-12-31T08:30:00-05:00",
-   "forecast": "189K",
+   "forecast": "188K",
    "impact": "Low",
    "previous": "181K",
    "title": "Unemployment Claims"
@@ -305,5 +305,5 @@
    "title": "Bank Holiday"
   }
  ],
- "fetched_at": "2026-12-28T14:03:45+00:00"
+ "fetched_at": "2026-12-28T23:51:42+00:00"
 }
