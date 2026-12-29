@@ -155,7 +155,7 @@
   {
    "country": "USD",
    "date": "2026-12-30T10:30:00-05:00",
-   "forecast": "",
+   "forecast": "-0.5M",
    "impact": "Low",
    "previous": "0.8M",
    "title": "Crude Oil Inventories"
@@ -305,5 +305,5 @@
    "title": "Bank Holiday"
   }
  ],
- "fetched_at": "2026-12-29T13:27:02+00:00"
+ "fetched_at": "2026-12-29T20:56:35+00:00"
 }
